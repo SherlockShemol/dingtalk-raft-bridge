@@ -1,0 +1,45 @@
+{
+  "name": "dingtalk-raft-bridge",
+  "version": "0.1.0",
+  "description": "Bridge a DingTalk (钉钉) robot to an agent on Raft: messages go to a Raft thread, the agent's replies come back to DingTalk.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "dingtalk-raft-bridge": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prestart": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "setup:raft": "tsx scripts/setup-raft.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@botiverse/raft-sdk": "^0.41.0",
+    "dingtalk-stream": "2.1.6-beta.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SherlockShemol/dingtalk-raft-bridge.git"
+  },
+  "keywords": [
+    "raft",
+    "dingtalk",
+    "钉钉",
+    "bridge",
+    "agent",
+    "external-agent"
+  ]
+}
